@@ -1,3 +1,10 @@
+# Studia Schedule 5.0 – Soll-Wochenstunden
+
+- Verwaltung → Stammdaten → Lehrkräfte → Bearbeiten: Soll-Wochenstunden eingeben (leer = keine feste Vorgabe, 0 = keine Unterrichtsstunden). Es zählen Unterrichtszeitfenster, nicht Zeitstunden. Dieselbe Vorgabe gilt pro A- und B-Woche.
+- Die Tabelle zeigt Ist/Soll und fehlende bzw. überschüssige Stunden. Der Generator bevorzugt Lehrkräfte mit offenen Sollstunden und verhindert Überschreitung. Bei nicht erfüllter Vorgabe oder fehlendem Fachbedarf wird die Veröffentlichung blockiert.
+- Keine Vertretungsplanung mehr. Beim Laden alter Daten werden vorhandene Vertretungseinträge zu Entfällen umgewandelt; vorher ggf. JSON-Backup sichern. Der reguläre Plan bleibt bei Abwesenheiten unverändert.
+- Bestehende Lehrerdaten ohne Vorgabe bleiben ohne Vorgabe. Neue Demo-Daten haben fiktive Sollwerte.
+
 # Pastel-Design (Version 3)
 
 Neue Creme-Oberfläche mit Lehrkraftnamen in allen Unterrichtskarten, kompakter Tagesauswahl und ausgeblendeten leeren Schlussstunden in den persönlichen Ansichten. Die sechs Namen im Demo-Stundenplan sind frei erfunden. Verwaltung → Stammdaten → Lehrkräfte erlaubt die Änderung. Vorhandene echte Daten bleiben erhalten; ausschließlich der unveränderte alte Beispieldatensatz wird auf die neuen Namen/Farben umgestellt. Die bestehende Datenbankstruktur bleibt unverändert.
@@ -19,7 +26,7 @@ Eigenständiger Schulplaner, entwickelt als Browser-Web-App (HTML, CSS, JavaScri
 - Stundenplan → Automatisch planen. Der Generator verwendet mehrere heuristische Suchläufe. Er prüft Raum, Lehrkraft, Klasse, Verfügbarkeit, Raumtyp und Kapazität. Er kann bei komplexen Schulen unvollständige Lösungen liefern, auch wenn eine andere Lösung möglich wäre. Nicht eingeplante Stunden werden gemeldet; ein vollständiger, gültiger Plan ist Voraussetzung für die lokale Veröffentlichung.
 - Unterrichtsstunden ziehen oder anklicken und auf ein freies Zielfeld setzen; Kollisionen werden blockiert. Stunden können fixiert werden. Im Dialog können Lehrkraft/Raum bearbeitet werden, soweit Bedarf und Konfliktprüfung es erlauben.
 - Werkzeuge: A-/B-Wochen aktivieren und einen Montag als Anker setzen. Per Wochenpfeil wechseln. Bedarf, Entwurf und Veröffentlichung je Woche separat erstellen. Rückgängig-Verlauf gilt pro aktuell bearbeiteter Woche.
-- Änderungen & Kalender: Ferien, Praktika, Entfälle, Raumwechsel, Prüfungen, Vertretungen und sonstige Termine erfassen. Bei datumsbezogenen Einzeländerungen im passenden Wochenmodell arbeiten. Werkzeuge → Vertretungsplan: Lehrkraft und Datum auswählen. Nur geeignete freie Lehrkräfte werden eingesetzt, ansonsten wird Entfall eingetragen. Ergebnisse prüfen.
+- Änderungen & Kalender: Ferien, Praktika, Entfälle, Raumwechsel, Prüfungen, Hinweise und sonstige Termine erfassen. Bei datumsbezogenen Einzeländerungen im passenden Wochenmodell arbeiten. Schnellzugriff: Lehrkraft und Zeitraum wählen; Entfall oder Hinweis eintragen.
 - Gesetzliche Feiertage Rheinland-Pfalz können jährlich eingetragen werden. Schulferien und bewegliche Ferientage müssen manuell erfasst werden. Quelle für Feiertage: https://mdi.rlp.de/themen/buerger-und-staat/verfassung-und-verwaltung/sonn-und-feiertagsrecht
 - Kalenderexport bezieht sich auf die gewählte Klasse bzw. Lehrkraft und die sichtbare Woche. CSV exportiert den Grundplan. Drucken öffnet den Browser-Druckdialog (PDF möglich).
 
@@ -54,3 +61,6 @@ GitHub Pages stellt nur die Benutzeroberfläche bereit. Für gemeinsame Daten un
 
 ## Geprüft
 JavaScript-Syntax; Browser-Test mit Chromium (HTML direkt in eine Testseite geladen): Start, 48 Stunden je A-/B-Woche ohne Konflikte, Wechsel der Wochen, Konfliktprüfung, Feiertagsimport (11 Einträge), Notiz anlegen, gefilterte Plan-Feeds und Desktop-/Mobilansicht. Live-Hosting, PWA-Installation und produktiver Supabase-Zugriff sind noch zu testen.
+
+## Schnellzugriff: Lehrkraft fehlt
+In der Verwaltung oben auf **+ Lehrkraft fehlt** klicken, Lehrkraft und Datum oder Zeitraum (bis 31 Tage) auswählen. Entfall oder nur einen Hinweis wählen. Die Vorschau zeigt alle betroffenen Klassen und Stunden aus veröffentlichten Plänen. Wochenenden, allgemeine Feiertage und bereits entfallene Stunden werden übersprungen; Tage ohne veröffentlichten Plan ebenfalls. Optionale Hinweise erscheinen auf den Stundenkarten. „Nur Hinweis“ lässt den Unterricht im Plan stehen und vermerkt die Abwesenheit intern. Rückgängig im Planungsbereich entfernt den letzten Bearbeitungsschritt, solange der Verlauf noch vorhanden ist. Im Online-Modus müssen Änderungen wie bisher online veröffentlicht werden; eine Live-Datenbank wurde nicht getestet.
