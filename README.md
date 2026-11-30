@@ -1,3 +1,7 @@
+# Pastel-Design (Version 3)
+
+Neue Creme-Oberfläche mit Lehrkraftnamen in allen Unterrichtskarten, kompakter Tagesauswahl und ausgeblendeten leeren Schlussstunden in den persönlichen Ansichten. Die sechs Namen im Demo-Stundenplan sind frei erfunden. Verwaltung → Stammdaten → Lehrkräfte erlaubt die Änderung. Vorhandene echte Daten bleiben erhalten; ausschließlich der unveränderte alte Beispieldatensatz wird auf die neuen Namen/Farben umgestellt. Die bestehende Datenbankstruktur bleibt unverändert.
+
 # Studia Schedule 2.0
 Eigenständiger Schulplaner, entwickelt als Browser-Web-App (HTML, CSS, JavaScript).
 
